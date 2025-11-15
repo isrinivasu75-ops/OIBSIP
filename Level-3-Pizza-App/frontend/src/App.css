@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; margin:0; padding:0; }
+.nav { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; background:#ff6f3c; color:#fff; }
+.brand { font-weight:700; color:#fff; text-decoration:none; }
+.nav-right { display:flex; gap:12px; }
+.nav-link { color:#fff; text-decoration:none; }
+button { background:#ff6f3c; color:#fff; border:none; padding:8px 12px; border-radius:4px; cursor:pointer; }
+button:disabled { opacity:0.6; cursor:not-allowed; }

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Web App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>✓ My Tasks</h1>
+            <p class="subtitle">Stay organized and productive</p>
+        </div>
+
+        <!-- Main Todo App -->
+        <div class="todo-app">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        placeholder="Add a new task..."
+                        class="task-input"
+                    >
+                    <button onclick="addTask()" class="btn-add">➕ Add Task</button>
+                </div>
+                <div class="priority-selector">
+                    <label for="priority">Priority:</label>
+                    <select id="priority" class="priority-select">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Filter & Sort Section -->
+            <div class="filter-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterTasks('all')">📋 All</button>
+                    <button class="filter-btn" onclick="filterTasks('active')">⏳ Active</button>
+                    <button class="filter-btn" onclick="filterTasks('completed')">✅ Completed</button>
+                </div>
+                <div class="sort-buttons">
+                    <button class="sort-btn" onclick="sortTasks('date')">📅 Date</button>
+                    <button class="sort-btn" onclick="sortTasks('priority')">🔴 Priority</button>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-label">Total:</span>
+                    <span class="stat-value" id="totalTasks">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Active:</span>
+                    <span class="stat-value" id="activeTasks">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Completed:</span>
+                    <span class="stat-value" id="completedTasks">0</span>
+                </div>
+            </div>
+
+            <!-- Tasks List -->
+            <div class="tasks-container" id="tasksContainer">
+                <div class="empty-state">
+                    <p class="empty-icon">📭</p>
+                    <p class="empty-text">No tasks yet. Add one to get started!</p>
+                </div>
+            </div>
+
+            <!-- Clear Completed Button -->
+            <div class="action-buttons">
+                <button class="btn-clear" onclick="clearCompleted()">🗑️ Clear Completed</button>
+                <button class="btn-clear-all" onclick="clearAll()">🔄 Clear All</button>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <h3>Progress</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text">
+                <span id="completionPercentage">0</span>% Complete
+            </p>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section">
+            <h3>💡 Tips</h3>
+            <ul>
+                <li>✅ Press Enter to quickly add tasks</li>
+                <li>✅ Click on task to edit it</li>
+                <li>✅ Check the checkbox to mark as complete</li>
+                <li>✅ Set priority levels for important tasks</li>
+                <li>✅ Your tasks are automatically saved locally</li>
+                <li>✅ Filter by status to focus on what matters</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+/* ============ RESET & VARIABLES ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #667eea;
+    --secondary: #764ba2;
+    --light-bg: #f5f7fa;
+    --light-text: #2d3748;
+    --light-card: #ffffff;
+    --light-border: #e2e8f0;
+    
+    --dark-bg: #1a202c;
+    --dark-text: #f7fafc;
+    --dark-card: #2d3748;
+    --dark-border: #4a5568;
+    
+    --accent-function: #f56565;
+    --accent-operator: #ed8936;
+    --accent-equals: #48bb78;
+    --transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--light-bg);
+    color: var(--light-text);
+    min-height: 100vh;
+    padding: 20px;
+    transition: var(--transition);
+}
+
+body.dark-mode {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* ============ CALCULATOR WRAPPER ============ */
+.calculator-wrapper {
+    animation: slideIn 0.6s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--light-card);
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: var(--transition);
+}
+
+body.dark-mode .calculator-header {
+    background: var(--dark-card);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.calculator-header h1 {
+    font-size: 1.5rem;
+}
+
+.theme-toggle {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.theme-btn {
+    background: none;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ============ CALCULATOR ============ */
+.calculator {
+    background: var(--light-card);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+    transition: var(--transition);
+}
+
+body.dark-mode .calculator {
+    background: var(--dark-card);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ============ DISPLAY ============ */
+.display-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 1rem;
+    padding: 2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: right;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.previous-operand {
+    font-size: 1.2rem;
+    min-height: 1.5rem;
+    opacity: 0.8;
+}
+
+.operator {
+    font-size: 1rem;
+    min-height: 1.2rem;
+    opacity: 0.7;
+}
+
+.current-operand {
+    font-size: 2.5rem;
+    font-weight: 700;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+/* ============ BUTTONS GRID ============ */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    padding: 1rem;
+    border: none;
+    border-radius: 0.75rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--light-border);
+    color: var(--light-text);
+}
+
+body.dark-mode .btn {
+    background: var(--dark-border);
+    color: var(--dark-text);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Button Types */
+.btn-number {
+    background: white;
+    color: var(--light-text);
+}
+
+body.dark-mode .btn-number {
+    background: #4a5568;
+    color: var(--dark-text);
+}
+
+.btn-number:hover {
+    background: #f0f0f0;
+}
+
+body.dark-mode .btn-number:hover {
+    background: #5a6578;
+}
+
+.btn-operator {
+    background: var(--accent-operator);
+    color: white;
+    font-weight: 700;
+}
+
+.btn-operator:hover {
+    background: #dd7f2f;
+}
+
+.btn-function {
+    background: var(--accent-function);
+    color: white;
+    font-size: 1rem;
+}
+
+.btn-function:hover {
+    background: #e53e3e;
+}
+
+.btn-equals {
+    background: var(--accent-equals);
+    color: white;
+    font-weight: 700;
+    grid-column: span 1;
+}
+
+.btn-equals:hover {
+    background: #38a169;
+}
+
+.btn-zero {
+    grid-column: span 1;
+}
+
+/* ============ HISTORY SECTION ============ */
+.history-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.history-btn {
+    background: var(--primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.history-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.history-panel {
+    background: var(--light-card);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+    max-height: 300px;
+    display: none;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+body.dark-mode .history-panel {
+    background: var(--dark-card);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.history-panel.show {
+    display: flex;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--light-border);
+}
+
+body.dark-mode .history-header {
+    border-bottom-color: var(--dark-border);
+}
+
+.history-header h3 {
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--light-text);
+    transition: var(--transition);
+}
+
+body.dark-mode .close-btn {
+    color: var(--dark-text);
+}
+
+.close-btn:hover {
+    color: var(--primary);
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+}
+
+.history-item {
+    padding: 0.75rem;
+    background: var(--light-bg);
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    word-break: break-word;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.dark-mode .history-item {
+    background: var(--dark-border);
+}
+
+.history-item:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.empty-history {
+    text-align: center;
+    color: var(--accent-function);
+    font-style: italic;
+    padding: 1rem;
+}
+
+.btn-secondary {
+    background: var(--primary);
+    color: white;
+    width: 100%;
+}
+
+.btn-secondary:hover {
+    background: var(--secondary);
+}
+
+.btn-block {
+    grid-column: span 1;
+}
+
+/* ============ INFO SECTION ============ */
+.info-section {
+    background: var(--light-card);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid var(--primary);
+    transition: var(--transition);
+}
+
+body.dark-mode .info-section {
+    background: var(--dark-card);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.info-section h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.info-section ul {
+    list-style: none;
+}
+
+.info-section li {
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 600px) {
+    .calculator {
+        padding: 1.5rem;
+    }
+
+    .display-container {
+        padding: 1.5rem 1rem;
+        min-height: 100px;
+    }
+
+    .current-operand {
+        font-size: 2rem;
+    }
+
+    .buttons-grid {
+        gap: 0.5rem;
+    }
+
+    .btn {
+        padding: 0.8rem;
+        font-size: 1.1rem;
+    }
+
+    .calculator-header h1 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .calculator {
+        padding: 1rem;
+    }
+
+    .calculator-header {
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .display-container {
+        padding: 1rem 0.75rem;
+        min-height: 90px;
+    }
+
+    .previous-operand {
+        font-size: 1rem;
+    }
+
+    .current-operand {
+        font-size: 1.8rem;
+    }
+
+    .buttons-grid {
+        gap: 0.3rem;
+    }
+
+    .btn {
+        padding: 0.6rem;
+        font-size: 1rem;
+    }
+}
